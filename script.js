@@ -182,10 +182,8 @@ function selectTopic(topicName) {
     showScreen('screen-intro');
 }
 
-document.getElementById('btnStart').onclick = () => {
-    renderSpreadList();
-    showScreen('screen-spread');
-};
+document.getElementById('btnStart').onclick = () => { renderSpreadList();
+    showScreen('screen-spread'); };
 document.getElementById('btnBackIntro').onclick = () => showScreen('screen-intro');
 document.getElementById('btnResetTop').onclick = restartAll;
 document.getElementById('btnRestart').onclick = restartAll;
@@ -207,10 +205,8 @@ function renderSpreadList() {
         el.innerHTML = `<div class="spread-icon">${sigilSVG(sp.count*7+3, 'var(--gold)')}</div>
       <h3>${sp.name}</h3><p>${sp.desc}</p>
       <span class="spread-count ui-font">${sp.count} lá bài</span>`;
-        el.onclick = () => {
-            state.spread = sp.id;
-            renderSpreadList();
-        };
+        el.onclick = () => { state.spread = sp.id;
+            renderSpreadList(); };
         wrap.appendChild(el);
     });
 }
@@ -246,10 +242,8 @@ function setupDeckScreen(sp) {
 }
 
 function shuffleArray(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
+    for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]]; }
     return arr;
 }
 document.getElementById('btnShuffle').onclick = () => {
@@ -334,10 +328,8 @@ function buildReadingTable(sp) {
 document.getElementById('btnRevealAll').onclick = () => {
     document.querySelectorAll('.card-flip').forEach(f => f.classList.add('flipped'));
 };
-document.getElementById('btnNewSpread').onclick = () => {
-    renderSpreadList();
-    showScreen('screen-spread');
-};
+document.getElementById('btnNewSpread').onclick = () => { renderSpreadList();
+    showScreen('screen-spread'); };
 
 /* ============ LOGIC BẢNG LUẬN GIẢI CHI TIẾT (TỔNG QUAN) ============ */
 document.getElementById('btnGetSummary').onclick = () => {
